@@ -30,6 +30,7 @@
         },
         "announcement_hAyzjh": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "BLACK FRIDAY SALE",
             "link": "shopify://collections/sales"

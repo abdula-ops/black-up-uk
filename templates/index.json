@@ -15,6 +15,7 @@
         "slide_MrHr69": {
           "type": "slide",
           "name": "BLACK FRIDAY 3 FOR 2",
+          "disabled": true,
           "settings": {
             "subheading": "",
             "subheading_disable_on_mobile": true,
@@ -81,7 +82,6 @@
         },
         "slide_WGFDjy": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "subheading": "",
             "subheading_disable_on_mobile": false,
@@ -114,7 +114,6 @@
         },
         "slide_YqywkV": {
           "type": "slide",
-          "disabled": true,
           "settings": {
             "subheading": "",
             "subheading_disable_on_mobile": false,
@@ -148,7 +147,6 @@
         "slide_KGiN6z": {
           "type": "slide",
           "name": "UK Launch (Gloss)",
-          "disabled": true,
           "settings": {
             "subheading": "",
             "subheading_disable_on_mobile": false,
