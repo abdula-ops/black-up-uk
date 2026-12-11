@@ -817,6 +817,35 @@
         "id": "free_shipping_bar_text_success",
         "default": "You have unlocked free shipping!",
         "label": "t:settings_schema.cart.settings.free_shipping_bar_text_success.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.cart.settings.header__4.content",
+        "info": "t:settings_schema.cart.settings.header__4.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_free_gift",
+        "default": false,
+        "label": "t:settings_schema.cart.settings.enable_free_gift.label"
+      },
+      {
+        "type": "product",
+        "id": "free_gift_product",
+        "label": "t:settings_schema.cart.settings.free_gift_product.label"
+      },
+      {
+        "type": "number",
+        "id": "free_gift_threshold",
+        "default": 60,
+        "label": "t:settings_schema.cart.settings.free_gift_threshold.label",
+        "info": "t:settings_schema.cart.settings.free_gift_threshold.info"
+      },
+      {
+        "type": "text",
+        "id": "free_gift_badge_text",
+        "default": "FREE GIFT",
+        "label": "t:settings_schema.cart.settings.free_gift_badge_text.label"
       }
     ]
   },

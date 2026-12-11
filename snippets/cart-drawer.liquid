@@ -1,6 +1,15 @@
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'cart-drawer-note.js' | asset_url }}" defer="defer"></script>
+<script>
+  window.freeGiftConfig = {
+    enabled: {{ settings.enable_free_gift | default: false | json }},
+    productHandle: {{ settings.free_gift_product.handle | default: '' | json }},
+    threshold: {{ settings.free_gift_threshold | default: 60 | times: 100 }},
+    badgeText: {{ settings.free_gift_badge_text | default: 'FREE GIFT' | json }}
+  };
+</script>
+<script src="{{ 'free-gift.js' | asset_url }}" defer="defer"></script>
 
 {% if settings.enable_cross_sells %}
   <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>

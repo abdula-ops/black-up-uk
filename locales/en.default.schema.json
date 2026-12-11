@@ -457,6 +457,23 @@
         },
         "free_shipping_bar_text_success": {
           "label": "Message when free shipping is achieved"
+        },
+        "header__4": {
+          "content": "Free gift",
+          "info": "Adds the selected product once the cart reaches the spend threshold. Discount that product to £0 with a Shopify automatic discount so the gift label can replace its price. The gift line is excluded from the threshold."
+        },
+        "enable_free_gift": {
+          "label": "Enable automatic free gift"
+        },
+        "free_gift_product": {
+          "label": "Free gift product"
+        },
+        "free_gift_threshold": {
+          "label": "Minimum spend threshold",
+          "info": "Order subtotal required before the gift is added, in your store currency. The gift itself is not counted."
+        },
+        "free_gift_badge_text": {
+          "label": "Gift label in cart"
         }
       }
     },

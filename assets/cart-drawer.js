@@ -25,7 +25,7 @@ class CartDrawerSection extends HTMLElement {
   }
 
   connectedCallback() {
-   
+
     if (this.cartType === "page" || this.isCartPage) return;
 
     this.init();
@@ -80,40 +80,48 @@ class CartDrawerSection extends HTMLElement {
     }
   }
 
-   async fetchAndRenderUpdatedCart() {
+  async fetchAndRenderUpdatedCart() {
     try {
       const subtotalValueEl = document.querySelector('.wt-cart__subtotal__value');
       const subtotalLoaderEl = document.querySelector('.wt-cart__subtotal__loader');
-  
+
       // Show loader, hide value
       if (subtotalValueEl && subtotalLoaderEl) {
         subtotalValueEl.style.display = 'none';
         subtotalLoaderEl.style.display = 'block';
       }
-  
+
       // Step 1: Force Shopify to refresh cart backend state
       await this.forceCartRecalculation();
-  
+
+      // Gift sync runs after discount recalculation and before the section
+      // fetch, so the rendered drawer matches the gift that was just added
+      // or removed. syncFreeGift renders sections itself only when it changes
+      // the cart; the fetch below still refreshes shipping-bar totals.
+      if (typeof window.syncFreeGift === "function") {
+        await window.syncFreeGift();
+      }
+
       // Step 2: Fetch refreshed HTML sections
       const sectionParams = this.getSectionsToRender()
         .map((section) => section.section || section.id)
         .join(",");
-  
+
       const res = await fetch(`/cart?sections=${sectionParams}`);
       const data = await res.json();
-  
+
       this.renderContents({ sections: data }, false); // Don't close the drawer
-  
+
       // 🔁 Delay a bit to ensure DOM is re-rendered before showing updated subtotal
       setTimeout(() => {
         const newSubtotalValueEl = document.querySelector('.wt-cart__subtotal__value');
         const newSubtotalLoaderEl = document.querySelector('.wt-cart__subtotal__loader');
-  
+
         if (newSubtotalValueEl && newSubtotalLoaderEl) {
           newSubtotalValueEl.style.display = 'block';
           newSubtotalLoaderEl.style.display = 'none';
         }
-  
+
         console.log("✅ New cart data fetched after recalculation");
       }, 300); // You can adjust this to match rendering speed
     } catch (err) {
@@ -125,12 +133,12 @@ class CartDrawerSection extends HTMLElement {
     try {
       const res = await fetch('/cart.js');
       const cart = await res.json();
-  
+
       const updates = {};
       cart.items.forEach(item => {
         updates[item.id] = item.quantity; // Same quantity, but will trigger recalculation
       });
-  
+
       await fetch('/cart/update.js', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -187,7 +195,7 @@ class CartDrawerSection extends HTMLElement {
     });
   }
 
-  renderContents(parsedState, isClosedCart=true) {
+  renderContents(parsedState, isClosedCart = true) {
     this.getSectionsToRender().forEach((section) => {
       const sectionElement = section.selector
         ? document.querySelector(section.selector)
@@ -198,7 +206,7 @@ class CartDrawerSection extends HTMLElement {
       );
     });
 
-    if(isClosedCart) {
+    if (isClosedCart) {
       setTimeout(() => {
         this.toggleDrawerClasses();
         if (this.isOpen) {

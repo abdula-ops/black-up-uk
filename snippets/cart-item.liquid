@@ -1,4 +1,14 @@
-<li id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item wt-cart__item">
+{%- liquid
+  assign is_free_gift = false
+  if item.properties._free_gift == 'true' or item.properties._free_gift == true
+    assign is_free_gift = true
+  endif
+  assign show_gift_badge = false
+  if is_free_gift and item.final_price == 0
+    assign show_gift_badge = true
+  endif
+-%}
+<li id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item wt-cart__item{% if is_free_gift %} wt-cart__item--free-gift{% endif %}">
   <picture class="wt-cart__item__thumb">
     <a href="{{ item.url }}" aria-label="{{ item.title }}" tabindex="-1" class="wt-cart__item__link">
       {% if item.image %}
@@ -38,7 +48,11 @@
       <h2 class="wt-cart__item__name cart-item__name">
         <a href="{{ item.product.url }}" tabindex="-1" class="wt-cart__item__link">{{ item.product.title | escape }}</a>
       </h2>
-      {%- if item.original_price != item.final_price and cart_page -%}
+      {%- if show_gift_badge and cart_page -%}
+        <div class="product-option">
+          <span class="wt-cart__free-gift-badge">{{ settings.free_gift_badge_text | default: 'FREE GIFT' | escape }}</span>
+        </div>
+      {%- elsif item.original_price != item.final_price and cart_page -%}
         <div class="cart-item__discounted-prices ">
           <span class="visually-hidden">
             {{ 'products.product.price.regular_price' | t }}
@@ -145,6 +159,7 @@
               type="button"
               tabindex="-1"
               class="js-counter-decrease js-counter-button"
+              {% if is_free_gift %}hidden{% endif %}
             >
               <span class="visually-hidden">
                 {{- 'products.product.quantity.decrease' | t: product: item.product.title | escape -}}
@@ -168,12 +183,14 @@
               id="Drawer-quantity-{{ item.index | plus: 1 }}"
               data-index="{{ item.index | plus: 1 }}"
               tabindex="-1"
+              {% if is_free_gift %}readonly{% endif %}
             >
             <button
               aria-label="{{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}"
               type="button"
               class="js-counter-increase js-counter-button"
               tabindex="-1"
+              {% if is_free_gift %}hidden{% endif %}
             >
               <span class="visually-hidden">
                 {{- 'products.product.quantity.increase' | t: product: item.product.title | escape -}}
@@ -213,7 +230,9 @@
             </svg>
           </div>
         </div>
-        {%- if item.original_line_price != item.final_line_price -%}
+        {%- if show_gift_badge -%}
+          <span class="wt-cart__free-gift-badge">{{ settings.free_gift_badge_text | default: 'FREE GIFT' | escape }}</span>
+        {%- elsif item.original_line_price != item.final_line_price -%}
           <div class="cart-item__discounted-prices">
             <span class="visually-hidden">
               {{ 'products.product.price.regular_price' | t }}
@@ -249,7 +268,7 @@
           </span>
         {%- endif -%}
 
-        {%- if item.variant.available and item.unit_price_measurement -%}
+        {%- if item.variant.available and item.unit_price_measurement and show_gift_badge == false -%}
           <div class="unit-price caption">
             <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
             {{ item.unit_price | money }}
