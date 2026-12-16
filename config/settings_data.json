@@ -89,6 +89,8 @@
     "free_shipping_bar_amount": "50",
     "free_shipping_bar_text": "FREE SHIPPING ON ORDERS OVER £50",
     "free_shipping_bar_text_success": "FREE SHIPPING UNLOCKED!!",
+    "enable_free_gift": true,
+    "free_gift_product": "glowry-lip-oil",
     "currency_code_enabled": true,
     "iconset": "option_1",
     "enable-bag-icon": false,
