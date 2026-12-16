@@ -14,6 +14,13 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_RjTLcV": {
+          "type": "announcement",
+          "settings": {
+            "text": "FREE GIFT ON ORDERS OVER £60",
+            "link": ""
+          }
+        },
         "announcement_MbiMrA": {
           "type": "announcement",
           "settings": {
@@ -23,6 +30,7 @@
         },
         "announcement_gYRTgd": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "NOW SHIPPING FROM UK! 2-3 DAYS DELIVERY",
             "link": ""
@@ -30,6 +38,7 @@
         }
       },
       "block_order": [
+        "announcement_RjTLcV",
         "announcement_MbiMrA",
         "announcement_gYRTgd"
       ],
