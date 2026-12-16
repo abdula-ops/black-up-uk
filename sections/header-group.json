@@ -14,32 +14,24 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_MbiMrA": {
+          "type": "announcement",
+          "settings": {
+            "text": "FREE SHIPPING ON ORDERS OVER £50",
+            "link": ""
+          }
+        },
         "announcement_gYRTgd": {
           "type": "announcement",
           "settings": {
             "text": "NOW SHIPPING FROM UK! 2-3 DAYS DELIVERY",
             "link": ""
           }
-        },
-        "announcement_DKVb4L": {
-          "type": "announcement",
-          "settings": {
-            "text": "FREE SHIPPING FROM £50",
-            "link": ""
-          }
-        },
-        "announcement_hAyzjh": {
-          "type": "announcement",
-          "settings": {
-            "text": "FREE GIFT ON ORDERS OVER £60",
-            "link": "shopify://collections/sales"
-          }
         }
       },
       "block_order": [
-        "announcement_gYRTgd",
-        "announcement_DKVb4L",
-        "announcement_hAyzjh"
+        "announcement_MbiMrA",
+        "announcement_gYRTgd"
       ],
       "custom_css": [
         ".wt-announcement {--time: 500s;}"
