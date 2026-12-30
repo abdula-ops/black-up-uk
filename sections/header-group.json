@@ -23,7 +23,6 @@
         },
         "announcement_MbiMrA": {
           "type": "announcement",
-          "disabled": true,
           "settings": {
             "text": "FREE SHIPPING ON ORDERS OVER £50",
             "link": ""
@@ -31,6 +30,7 @@
         },
         "announcement_gYRTgd": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "20% OFF ON ORDERS OVER £30",
             "link": ""
